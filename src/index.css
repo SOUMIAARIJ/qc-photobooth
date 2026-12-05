@@ -1,0 +1,162 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/cairo/arabic-400.css";
+@import "@fontsource/cairo/arabic-600.css";
+@import "@fontsource/cairo/arabic-700.css";
+@import "tailwindcss";
+@theme{
+  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --color-quantum-purple: #9333ea;
+  --color-quantum-dark: #2e1065;
+}
+/* FIX: Original app put near-black foreground on :root and light colors only under .dark,
+   causing black-on-dark invisible headings. The booth is always a dark UI, so dark tokens live on :root. */
+:root {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #fafafa;
+}
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Cairo", var(--font-sans);
+  }
+
+  html[lang="ar"] :is(h1, h2, h3, p, span, button, label) {
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  button:not(:disabled),
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a855f7;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #9333ea;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 0.85rem;
+    padding: 0.75rem 1.25rem;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #a855f7;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fafafa;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.85rem;
+    padding: 0.65rem 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(168, 85, 247, 0.45);
+  }
+  .btn-outline:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Floating HUD bar over live camera video — the one surface that uses material blur. */
+  .glass-panel {
+    background: rgba(9, 9, 11, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-photo,
+  #print-photo * {
+    visibility: visible !important;
+  }
+  #print-photo {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff !important;
+    padding: 16mm !important;
+  }
+  #print-photo img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 4px solid #2e1065;
+    border-radius: 12px;
+  }
+  #print-photo figcaption {
+    margin-top: 10px;
+    color: #2e1065;
+    font-weight: 700;
+    font-size: 14pt;
+    text-align: center;
+  }
+}
